@@ -426,6 +426,7 @@ The service expects synchronous calls and immediate persistence after every muta
 | Structured logging vocabulary | [ProductKeyManager/Logging](ProductKeyManager/Logging) |
 | Unit-test project | [ProductKeyManager.UnitTests](ProductKeyManager.UnitTests) |
 | Continuous integration | [.github/workflows/dotnet.yml](.github/workflows/dotnet.yml) |
+| Security scanning | [.github/workflows/security.yml](.github/workflows/security.yml) |
 | Release publication | [.github/workflows/github-release.yml](.github/workflows/github-release.yml) |
 
 ## 📚 Related Documentation

@@ -8,6 +8,7 @@ This policy describes how to report security vulnerabilities in Product Key Mana
 - [Reporting a Vulnerability](#reporting-a-vulnerability)
 - [Scope](#scope)
 - [Disclosure Policy](#disclosure-policy)
+- [Automated Security Scanning](#automated-security-scanning)
 
 ## 🛡️ Supported Versions
 
@@ -43,3 +44,11 @@ This project follows coordinated disclosure:
 2. A remediation plan is prepared and validated.
 3. Public disclosure is published after a fix, mitigation, or agreed risk decision is available.
 4. Credit is attributed in accordance with reporter preference and project policy.
+
+## 🔍 Automated Security Scanning
+
+This repository runs automated security scans on every push and pull request targeting `master`, and on a weekly schedule. The scan includes:
+- **Dependencies** NuGet packages, including transitive dependencies, are checked against the GitHub Advisory Database for known vulnerabilities.
+- **Source Code** The C# source is analysed with GitHub CodeQL for security vulnerabilities and coding errors.
+
+Results are published to the [Security](https://github.com/hmlendea/product-key-manager/security) tab and the [Actions](https://github.com/hmlendea/product-key-manager/actions/workflows/security.yml) workflow page.
