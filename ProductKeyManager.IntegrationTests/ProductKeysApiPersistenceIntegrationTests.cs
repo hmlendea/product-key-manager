@@ -32,12 +32,12 @@ namespace ProductKeyManager.IntegrationTests
                     Key = "KEY-RESTART",
                     Count = 1
                 }));
-            using JsonDocument result = await ProductKeyApiResponseAssertions.AssertSuccessfulResponseAsync(
+            using JsonDocument responseDocument = await ProductKeyApiResponseAssertions.AssertSuccessfulResponseAsync(
                 response,
                 1);
 
             Assert.That(
-                result.RootElement.GetProperty("products")[0].GetProperty("key").GetString(),
+                responseDocument.RootElement.GetProperty("products")[0].GetProperty("key").GetString(),
                 Is.EqualTo("KEY-RESTART"));
             Assert.That(File.Exists(storePath));
         }

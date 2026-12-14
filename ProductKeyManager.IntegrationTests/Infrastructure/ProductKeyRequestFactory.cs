@@ -12,7 +12,7 @@ namespace ProductKeyManager.IntegrationTests.Infrastructure
 {
     internal static class ProductKeyRequestFactory
     {
-        private static JsonSerializerOptions JsonOptions => new()
+        private static readonly JsonSerializerOptions JsonOptions = new()
         {
             PropertyNamingPolicy = null
         };

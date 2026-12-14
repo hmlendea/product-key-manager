@@ -8,9 +8,29 @@ namespace ProductKeyManager.IntegrationTests.Infrastructure
 {
     public abstract class ProductKeyManagerApiTestBase
     {
-        protected HttpClient Client { get; private set; } = null!;
+        private HttpClient? client;
 
-        protected ProductKeyManagerApiFactory Factory { get; private set; } = null!;
+        private ProductKeyManagerApiFactory? factory;
+
+        protected HttpClient Client
+        {
+            get
+            {
+                ArgumentNullException.ThrowIfNull(client);
+
+                return client;
+            }
+        }
+
+        protected ProductKeyManagerApiFactory Factory
+        {
+            get
+            {
+                ArgumentNullException.ThrowIfNull(factory);
+
+                return factory;
+            }
+        }
 
         [SetUp]
         public void SetUp()
@@ -18,19 +38,19 @@ namespace ProductKeyManager.IntegrationTests.Infrastructure
             string storePath = Path.Combine(
                 Path.GetTempPath(),
                 $"product-key-manager-{Guid.NewGuid():N}.xml");
-            Factory = new ProductKeyManagerApiFactory(storePath);
-            Client = Factory.CreateHttpsClient();
+            factory = new ProductKeyManagerApiFactory(storePath);
+            client = factory.CreateHttpsClient();
         }
 
         [TearDown]
         public void TearDown()
         {
-            Client.Dispose();
-            Factory.Dispose();
+            client?.Dispose();
+            factory?.Dispose();
 
-            if (File.Exists(Factory.StorePath))
+            if (factory is not null && File.Exists(factory.StorePath))
             {
-                File.Delete(Factory.StorePath);
+                File.Delete(factory.StorePath);
             }
         }
     }

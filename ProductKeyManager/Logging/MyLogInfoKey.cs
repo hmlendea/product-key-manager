@@ -16,8 +16,10 @@ namespace ProductKeyManager.Logging
 
         public static LogInfoKey Count => new MyLogInfoKey(nameof(Count));
 
-        public static LogInfoKey Key => new MyLogInfoKey(nameof(Key));
+        public static LogInfoKey Key => new MyLogInfoKey(nameof(Key), true);
 
         private MyLogInfoKey(string name) : base(name) { }
+
+        private MyLogInfoKey(string name, bool isSensitive) : base(name, isSensitive) { }
     }
 }

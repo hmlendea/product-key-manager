@@ -10,13 +10,13 @@ namespace ProductKeyManager.Service.Models
     {
         private static readonly Dictionary<string, ProductKeyStatus> values = new()
         {
-            { nameof(Unknown), new ProductKeyStatus(nameof(Unknown)) },
-            { nameof(Used), new ProductKeyStatus(nameof(Used)) },
-            { nameof(Vacant), new ProductKeyStatus(nameof(Vacant)) },
-            { nameof(Invalid), new ProductKeyStatus(nameof(Invalid)) },
-            { nameof(AlreadyOwned), new ProductKeyStatus(nameof(AlreadyOwned)) },
-            { nameof(RequiresBaseProduct), new ProductKeyStatus(nameof(RequiresBaseProduct)) },
-            { nameof(RegionLocked), new ProductKeyStatus(nameof(RegionLocked)) }
+            { nameof(Unknown), new(nameof(Unknown)) },
+            { nameof(Used), new(nameof(Used)) },
+            { nameof(Vacant), new(nameof(Vacant)) },
+            { nameof(Invalid), new(nameof(Invalid)) },
+            { nameof(AlreadyOwned), new(nameof(AlreadyOwned)) },
+            { nameof(RequiresBaseProduct), new(nameof(RequiresBaseProduct)) },
+            { nameof(RegionLocked), new(nameof(RegionLocked)) }
         };
 
         public string Name { get; }
@@ -26,19 +26,28 @@ namespace ProductKeyManager.Service.Models
         public static ProductKeyStatus Vacant => values[nameof(Vacant)];
         public static ProductKeyStatus Invalid => values[nameof(Invalid)];
         public static ProductKeyStatus AlreadyOwned => values[nameof(AlreadyOwned)];
-        public static ProductKeyStatus RequiresBaseProduct => values[nameof(RequiresBaseProduct)];
+        public static ProductKeyStatus RequiresBaseProduct
+            => values[nameof(RequiresBaseProduct)];
         public static ProductKeyStatus RegionLocked => values[nameof(RegionLocked)];
 
         public static Array GetValues() => values.Values.ToArray();
 
         public static ProductKeyStatus FromString(string? name)
         {
-            if (string.IsNullOrWhiteSpace(name) || !values.ContainsKey(name))
+            if (string.IsNullOrWhiteSpace(name))
             {
                 return Unknown;
             }
 
-            return values[name];
+            if (values.TryGetValue(name, out ProductKeyStatus? status))
+            {
+                if (status is not null)
+                {
+                    return status;
+                }
+            }
+
+            return Unknown;
         }
 
         public bool Equals(ProductKeyStatus? other)
@@ -58,22 +67,12 @@ namespace ProductKeyManager.Service.Models
 
         public override bool Equals(object? obj)
         {
-            if (obj is null)
+            if (obj is ProductKeyStatus otherStatus)
             {
-                return false;
+                return Equals(otherStatus);
             }
 
-            if (ReferenceEquals(this, obj))
-            {
-                return true;
-            }
-
-            if (obj.GetType() != GetType())
-            {
-                return false;
-            }
-
-            return Equals((ProductKeyStatus)obj);
+            return false;
         }
 
         public override int GetHashCode() => $"{nameof(ProductKeyStatus)}:{Name}".GetHashCode();
@@ -87,7 +86,7 @@ namespace ProductKeyManager.Service.Models
                 return other is null;
             }
 
-            return object.Equals(current, other);
+            return Equals(current, other);
         }
 
         public static bool operator !=(ProductKeyStatus? current, ProductKeyStatus? other)

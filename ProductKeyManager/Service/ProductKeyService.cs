@@ -47,8 +47,14 @@ namespace ProductKeyManager.Service
 
             if (EnumerableExt.IsNullOrEmpty(productKeys))
             {
-                Exception exception = new NullReferenceException("No key found for the given filters");
-                logger.Info(MyOperation.GetProductKey, OperationStatus.Failure, exception, logInfos);
+                InvalidOperationException exception =
+                    new("No key found for the given filters.");
+
+                logger.Info(
+                    MyOperation.GetProductKey,
+                    OperationStatus.Failure,
+                    exception,
+                    logInfos);
 
                 throw exception;
             }
@@ -114,7 +120,7 @@ namespace ProductKeyManager.Service
                 .Shuffle();
 
             return shuffledCandidates
-                .ToDomainModels()
+                .ToServiceModels()
                 .Take(Math.Min(count, shuffledCandidates.Count()));
         }
 
@@ -127,13 +133,20 @@ namespace ProductKeyManager.Service
             ProductKeyDataObject dataObject,
             GetProductKeyRequest request)
         {
-            bool isStoreMatched = DoesPropertyMatchFilter(dataObject.StoreName, request.StoreName);
-            bool isProductMatched = DoesPropertyMatchFilter(dataObject.ProductName, request.ProductName);
+            bool isStoreMatched = DoesPropertyMatchFilter(
+                dataObject.StoreName,
+                request.StoreName);
+            bool isProductMatched = DoesPropertyMatchFilter(
+                dataObject.ProductName,
+                request.ProductName);
             bool isKeyMatched = DoesPropertyMatchFilter(dataObject.Key, request.Key);
             bool isOwnerMatched = DoesPropertyMatchFilter(dataObject.Owner, request.Owner);
             bool isStatusMatched = DoesPropertyMatchFilter(dataObject.Status, request.Status);
 
-            return isStoreMatched && isProductMatched && isKeyMatched && isOwnerMatched && isStatusMatched;
+            bool areCoreFieldsMatched =
+                isStoreMatched && isProductMatched && isKeyMatched;
+
+            return areCoreFieldsMatched && isOwnerMatched && isStatusMatched;
         }
 
         private static bool DoesPropertyMatchFilter(string? value, string? filterValue)
@@ -150,12 +163,16 @@ namespace ProductKeyManager.Service
 
             string pattern = filterValue;
 
-            if (pattern[0] != '^' && pattern[^1] != '$')
+            bool isAnchoredAtStart = pattern.StartsWith('^');
+            bool isAnchoredAtEnd = pattern.EndsWith('$');
+            string regexPattern = pattern;
+
+            if (!isAnchoredAtStart && !isAnchoredAtEnd)
             {
-                pattern = $"^{pattern}$";
+                regexPattern = $"^{Regex.Escape(pattern)}$";
             }
 
-            return Regex.IsMatch(value, pattern, RegexOptions.None, RegexTimeout);
+            return Regex.IsMatch(value, regexPattern, RegexOptions.None, RegexTimeout);
         }
 
         private void AddProductKey(ProductKey productKey)
@@ -166,7 +183,9 @@ namespace ProductKeyManager.Service
 
         private void UpdateProductKeyDetails(ProductKey productKey)
         {
-            ProductKey productKeyToUpdate = productKeyRepository.Get(productKey.Id).ToDomainModel();
+            ProductKey productKeyToUpdate = productKeyRepository
+                .Get(productKey.Id)
+                .ToServiceModel();
 
             if (!string.IsNullOrWhiteSpace(productKey.StoreName))
             {
@@ -200,7 +219,18 @@ namespace ProductKeyManager.Service
         }
 
         private static string GenerateKeyId(string? key)
-            => new Guid(MD5.HashData(Encoding.Default.GetBytes(key ?? string.Empty))).ToString();
+        {
+            string? keyValue = key;
+
+            if (keyValue is null)
+            {
+                keyValue = string.Empty;
+            }
+
+            byte[] keyBytes = Encoding.Default.GetBytes(keyValue);
+
+            return new Guid(MD5.HashData(keyBytes)).ToString();
+        }
 
         private static ProductKey CreateProductKeyFromRequest(AddProductKeyRequest request)
         {
@@ -222,7 +252,8 @@ namespace ProductKeyManager.Service
 
         private static DateTime GetCurrentTimestamp() => DateTime.Now;
 
-        private static ProductKey CreateProductKeyFromRequest(UpdateProductKeyRequest request) => new()
+        private static ProductKey CreateProductKeyFromRequest(UpdateProductKeyRequest request)
+            => new()
         {
             Id = GenerateKeyId(request.Key),
             StoreName = request.StoreName,

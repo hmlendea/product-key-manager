@@ -9,17 +9,12 @@ namespace ProductKeyManager.UnitTests.Service.Models
     [TestFixture]
     public sealed class ProductKeyStatusTests
     {
-        // ── GetValues ──────────────────────────────────────────────────────────────────
 
         [Test]
         public void GivenProductKeyStatus_WhenGetValuesIsCalled_ThenContainsAllSevenStatuses()
         {
-            int count = ProductKeyStatus.GetValues().Length;
-
-            Assert.That(count, Is.EqualTo(7));
+            Assert.That(ProductKeyStatus.GetValues(), Has.Length.EqualTo(7));
         }
-
-        // ── Name ────────────────────────────────────────────────────────────────────────
 
         [Test]
         public void GivenUnknownStatus_WhenNameIsAccessed_ThenReturnsUnknown()
@@ -62,8 +57,6 @@ namespace ProductKeyManager.UnitTests.Service.Models
         {
             Assert.That(ProductKeyStatus.RegionLocked.Name, Is.EqualTo("RegionLocked"));
         }
-
-        // ── FromString ───────────────────────────────────────────────────────────────────
 
         [Test]
         public void GivenNullName_WhenFromStringIsCalled_ThenReturnsUnknown()
@@ -111,14 +104,12 @@ namespace ProductKeyManager.UnitTests.Service.Models
             Assert.That(status, Is.EqualTo(ProductKeyStatus.Unknown));
         }
 
-        // ── Equals ───────────────────────────────────────────────────────────────────────
-
         [Test]
         public void GivenSameReference_WhenEqualsIsCalled_ThenReturnsTrue()
         {
             ProductKeyStatus status = ProductKeyStatus.FromString("Used");
 
-            Assert.That(status.Equals(status), Is.True);
+            Assert.That(status.Equals(status), Is.EqualTo(true));
         }
 
         [Test]
@@ -127,19 +118,19 @@ namespace ProductKeyManager.UnitTests.Service.Models
             ProductKeyStatus firstStatus = ProductKeyStatus.FromString("Vacant");
             ProductKeyStatus secondStatus = ProductKeyStatus.FromString("Vacant");
 
-            Assert.That(firstStatus.Equals(secondStatus), Is.True);
+            Assert.That(firstStatus.Equals(secondStatus), Is.EqualTo(true));
         }
 
         [Test]
         public void GivenDifferentName_WhenEqualsIsCalled_ThenReturnsFalse()
         {
-            Assert.That(ProductKeyStatus.Used.Equals(ProductKeyStatus.Vacant), Is.False);
+            Assert.That(ProductKeyStatus.Used.Equals(ProductKeyStatus.Vacant), Is.EqualTo(false));
         }
 
         [Test]
         public void GivenNull_WhenEqualsIsCalled_ThenReturnsFalse()
         {
-            Assert.That(ProductKeyStatus.Used.Equals((ProductKeyStatus)null), Is.False);
+            Assert.That(ProductKeyStatus.Used.Equals((ProductKeyStatus?)null), Is.False);
         }
 
         [Test]
@@ -148,22 +139,20 @@ namespace ProductKeyManager.UnitTests.Service.Models
             ProductKeyStatus status = ProductKeyStatus.FromString("Used");
             object boxedStatus = ProductKeyStatus.FromString("Used");
 
-            Assert.That(status.Equals(boxedStatus), Is.True);
+            Assert.That(status.Equals(boxedStatus), Is.EqualTo(true));
         }
 
         [Test]
         public void GivenObjectOfDifferentType_WhenEqualsIsCalled_ThenReturnsFalse()
         {
-            Assert.That(ProductKeyStatus.Used.Equals("Used"), Is.False);
+            Assert.That(ProductKeyStatus.Used.Equals("Used"), Is.EqualTo(false));
         }
 
         [Test]
         public void GivenNullObject_WhenEqualsIsCalled_ThenReturnsFalse()
         {
-            Assert.That(ProductKeyStatus.Used.Equals((object)null), Is.False);
+            Assert.That(ProductKeyStatus.Used.Equals((object?)null), Is.False);
         }
-
-        // ── operator == / != ────────────────────────────────────────────────────────
 
         [Test]
         public void GivenTwoStatusesOfSameName_WhenOperatorEqualsIsUsed_ThenReturnsTrue()
@@ -171,38 +160,38 @@ namespace ProductKeyManager.UnitTests.Service.Models
             ProductKeyStatus firstStatus = ProductKeyStatus.FromString("Invalid");
             ProductKeyStatus secondStatus = ProductKeyStatus.FromString("Invalid");
 
-            Assert.That(firstStatus == secondStatus, Is.True);
+            Assert.That(firstStatus == secondStatus, Is.EqualTo(true));
         }
 
         [Test]
         public void GivenTwoStatusesOfDifferentNames_WhenOperatorEqualsIsUsed_ThenReturnsFalse()
         {
-            Assert.That(ProductKeyStatus.Used == ProductKeyStatus.Vacant, Is.False);
+            Assert.That(ProductKeyStatus.Used == ProductKeyStatus.Vacant, Is.EqualTo(false));
         }
 
         [Test]
         public void GivenBothNull_WhenOperatorEqualsIsUsed_ThenReturnsTrue()
         {
-            ProductKeyStatus firstStatus = null;
-            ProductKeyStatus secondStatus = null;
+            ProductKeyStatus? firstStatus = null;
+            ProductKeyStatus? secondStatus = null;
 
-            Assert.That(firstStatus == secondStatus, Is.True);
+            Assert.That(firstStatus == secondStatus, Is.EqualTo(true));
         }
 
         [Test]
         public void GivenFirstNullAndSecondNotNull_WhenOperatorEqualsIsUsed_ThenReturnsFalse()
         {
-            ProductKeyStatus firstStatus = null;
+            ProductKeyStatus? firstStatus = null;
 
-            Assert.That(firstStatus == ProductKeyStatus.Used, Is.False);
+            Assert.That(firstStatus == ProductKeyStatus.Used, Is.EqualTo(false));
         }
 
         [Test]
         public void GivenFirstNotNullAndSecondNull_WhenOperatorEqualsIsUsed_ThenReturnsFalse()
         {
-            ProductKeyStatus secondStatus = null;
+            ProductKeyStatus? secondStatus = null;
 
-            Assert.That(ProductKeyStatus.Used == secondStatus, Is.False);
+            Assert.That(ProductKeyStatus.Used == secondStatus, Is.EqualTo(false));
         }
 
         [Test]
@@ -211,24 +200,20 @@ namespace ProductKeyManager.UnitTests.Service.Models
             ProductKeyStatus firstStatus = ProductKeyStatus.FromString("RegionLocked");
             ProductKeyStatus secondStatus = ProductKeyStatus.FromString("RegionLocked");
 
-            Assert.That(firstStatus != secondStatus, Is.False);
+            Assert.That(firstStatus != secondStatus, Is.EqualTo(false));
         }
 
         [Test]
         public void GivenTwoStatusesOfDifferentNames_WhenOperatorNotEqualsIsUsed_ThenReturnsTrue()
         {
-            Assert.That(ProductKeyStatus.Used != ProductKeyStatus.Invalid, Is.True);
+            Assert.That(ProductKeyStatus.Used != ProductKeyStatus.Invalid, Is.EqualTo(true));
         }
-
-        // ── ToString ───────────────────────────────────────────────────────────────────
 
         [Test]
         public void GivenUsedStatus_WhenToStringIsCalled_ThenReturnsName()
         {
             Assert.That(ProductKeyStatus.Used.ToString(), Is.EqualTo("Used"));
         }
-
-        // ── GetHashCode ─────────────────────────────────────────────────────────────
 
         [Test]
         public void GivenTwoInstancesOfSameName_WhenGetHashCodeIsCalled_ThenReturnsSameValue()
