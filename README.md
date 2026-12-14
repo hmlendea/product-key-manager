@@ -136,7 +136,7 @@ dotnet run --project ProductKeyManager
 dotnet test ProductKeyManager.slnx
 ```
 
-This runs the unit tests and the [ProductKeyManager.IntegrationTests](ProductKeyManager.IntegrationTests), which starts the API in-process and verifies HTTP contracts, authorisation, replay protection, validation, CRUD behaviour, filtering, and XML persistence across host restarts.
+This runs the unit tests, the [ProductKeyManager.IntegrationTests](ProductKeyManager.IntegrationTests), which starts the API in-process and verifies HTTP contracts, authorisation, replay protection, validation, CRUD behaviour, filtering, and XML persistence across host restarts, and the [ProductKeyManager.ArchitectureTests](ProductKeyManager.ArchitectureTests), which enforce layer dependencies and the C# coding conventions.
 
 ### Dependencies
 
@@ -165,6 +165,7 @@ The solution contains the following projects:
 | `ProductKeyManager/ProductKeyManager.csproj` | ASP.NET Core web application | Product-key management API. |
 | `ProductKeyManager.UnitTests/ProductKeyManager.UnitTests.csproj` | Unit-test project | Tests for API models and product-key services. |
 | `ProductKeyManager.IntegrationTests/ProductKeyManager.IntegrationTests.csproj` | Integration-test project | End-to-end HTTP, security, XML persistence, CRUD, filtering, validation, and replay tests. |
+| `ProductKeyManager.ArchitectureTests/ProductKeyManager.ArchitectureTests.csproj` | Architecture-test project | Layer dependency, project, member, source-file, API boundary, and test-source conventions. |
 
 ### Directories
 
@@ -176,12 +177,13 @@ The solution contains the following projects:
 | `ProductKeyManager/Service/` | Product-key business logic, mappings, and domain models. |
 | `ProductKeyManager.UnitTests/` | Unit tests. |
 | `ProductKeyManager.IntegrationTests/` | In-process ASP.NET Core integration tests with isolated XML stores. |
+| `ProductKeyManager.ArchitectureTests/` | Architecture and fitness tests over compiled types and handwritten sources. |
 
 ## ⚙️ GitHub Actions
 
 | Workflow | Purpose | What it does |
 |----------|---------|--------------|
-| [ .NET ](https://github.com/hmlendea/product-key-manager/blob/master/.github/workflows/dotnet.yml) | Continuous integration. | Restores dependencies, builds the solution, and runs the unit and integration tests on pushes and pull requests targeting `master`. |
+| [ .NET ](https://github.com/hmlendea/product-key-manager/blob/master/.github/workflows/dotnet.yml) | Continuous integration. | Restores dependencies, builds the solution, and runs the unit, integration, and architecture tests on pushes and pull requests targeting `master`. |
 | [ GitHub Release ](https://github.com/hmlendea/product-key-manager/blob/master/.github/workflows/github-release.yml) | Release publication. | On a published release, determines the .NET version from the project, builds the release artefacts through the shared release script, and uploads the packaged assets to the GitHub release. |
 
 ## 🏗️ Architecture

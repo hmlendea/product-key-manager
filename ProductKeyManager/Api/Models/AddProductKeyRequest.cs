@@ -10,26 +10,26 @@ namespace ProductKeyManager.Api.Models
     {
         [HmacOrder(1)]
         [JsonPropertyName("store")]
-        public string StoreName { get; set; }
+        public string? StoreName { get; set; }
 
         [HmacOrder(2)]
         [JsonPropertyName("product")]
-        public string ProductName { get; set; }
+        public string? ProductName { get; set; }
 
         [HmacOrder(3)]
         [JsonPropertyName("key")]
-        public string Key { get; set; }
+        public string? Key { get; set; }
 
         [HmacOrder(4)]
         [JsonPropertyName("owner")]
-        public string Owner { get; set; }
+        public string? Owner { get; set; }
 
         [HmacOrder(5)]
         [JsonPropertyName("comment")]
-        public string Comment { get; set; }
+        public string? Comment { get; set; }
 
         [HmacOrder(6)]
         [JsonPropertyName("status")]
-        public string Status { get; set; }
+        public string? Status { get; set; }
     }
 }

@@ -26,10 +26,10 @@ namespace ProductKeyManager.UnitTests.Service
         private static string DateTimeFormat => "yyyy.MM.ddTHH:mm:ss.ffffzzz";
         private static string TestAddedDateTime => new DateTime(2012, 9, 5, 0, 0, 0, DateTimeKind.Utc).ToString(DateTimeFormat);
 
-        IFileRepository<ProductKeyDataObject> repository;
-        SecuritySettings securitySettings;
-        ILogger logger;
-        ProductKeyService service;
+        private IFileRepository<ProductKeyDataObject> repository = null!;
+        private SecuritySettings securitySettings = null!;
+        private ILogger logger = null!;
+        private ProductKeyService service = null!;
 
         [SetUp]
         public void SetUp()

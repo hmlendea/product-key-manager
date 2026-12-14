@@ -22,8 +22,8 @@ namespace ProductKeyManager
             DataStoreSettings dataStoreSettings = new();
             SecuritySettings securitySettings = new();
 
-            configuration.Bind(nameof(DataStoreSettings), dataStoreSettings);
-            configuration.Bind(nameof(SecuritySettings), securitySettings);
+            configuration.GetSection(DataStoreSettings.SectionName).Bind(dataStoreSettings);
+            configuration.GetSection(SecuritySettings.SectionName).Bind(securitySettings);
 
             return services
                 .AddSingleton(dataStoreSettings)

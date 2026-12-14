@@ -63,28 +63,28 @@ namespace ProductKeyManager.UnitTests.Service.Models
             Assert.That(ProductKeyStatus.RegionLocked.Name, Is.EqualTo("RegionLocked"));
         }
 
-        // ── FromName ───────────────────────────────────────────────────────────────────
+        // ── FromString ───────────────────────────────────────────────────────────────────
 
         [Test]
-        public void GivenNullName_WhenFromNameIsCalled_ThenReturnsUnknown()
+        public void GivenNullName_WhenFromStringIsCalled_ThenReturnsUnknown()
         {
-            ProductKeyStatus status = ProductKeyStatus.FromName(null);
+            ProductKeyStatus status = ProductKeyStatus.FromString(null);
 
             Assert.That(status.Name, Is.EqualTo("Unknown"));
         }
 
         [Test]
-        public void GivenEmptyStringName_WhenFromNameIsCalled_ThenReturnsUnknown()
+        public void GivenEmptyStringName_WhenFromStringIsCalled_ThenReturnsUnknown()
         {
-            ProductKeyStatus status = ProductKeyStatus.FromName(string.Empty);
+            ProductKeyStatus status = ProductKeyStatus.FromString(string.Empty);
 
             Assert.That(status.Name, Is.EqualTo("Unknown"));
         }
 
         [Test]
-        public void GivenWhiteSpaceOnlyName_WhenFromNameIsCalled_ThenReturnsUnknown()
+        public void GivenWhiteSpaceOnlyName_WhenFromStringIsCalled_ThenReturnsUnknown()
         {
-            ProductKeyStatus status = ProductKeyStatus.FromName("   ");
+            ProductKeyStatus status = ProductKeyStatus.FromString("   ");
 
             Assert.That(status.Name, Is.EqualTo("Unknown"));
         }
@@ -96,17 +96,17 @@ namespace ProductKeyManager.UnitTests.Service.Models
         [TestCase("AlreadyOwned")]
         [TestCase("RequiresBaseProduct")]
         [TestCase("RegionLocked")]
-        public void GivenValidName_WhenFromNameIsCalled_ThenReturnsStatusWithMatchingName(string name)
+        public void GivenValidName_WhenFromStringIsCalled_ThenReturnsStatusWithMatchingName(string name)
         {
-            ProductKeyStatus status = ProductKeyStatus.FromName(name);
+            ProductKeyStatus status = ProductKeyStatus.FromString(name);
 
             Assert.That(status.Name, Is.EqualTo(name));
         }
 
         [Test]
-        public void GivenUnrecognisedName_WhenFromNameIsCalled_ThenReturnsUnknown()
+        public void GivenUnrecognisedName_WhenFromStringIsCalled_ThenReturnsUnknown()
         {
-            ProductKeyStatus status = ProductKeyStatus.FromName("Nucilandia");
+            ProductKeyStatus status = ProductKeyStatus.FromString("Nucilandia");
 
             Assert.That(status, Is.EqualTo(ProductKeyStatus.Unknown));
         }
@@ -116,7 +116,7 @@ namespace ProductKeyManager.UnitTests.Service.Models
         [Test]
         public void GivenSameReference_WhenEqualsIsCalled_ThenReturnsTrue()
         {
-            ProductKeyStatus status = ProductKeyStatus.FromName("Used");
+            ProductKeyStatus status = ProductKeyStatus.FromString("Used");
 
             Assert.That(status.Equals(status), Is.True);
         }
@@ -124,8 +124,8 @@ namespace ProductKeyManager.UnitTests.Service.Models
         [Test]
         public void GivenDifferentInstanceWithSameName_WhenEqualsIsCalled_ThenReturnsTrue()
         {
-            ProductKeyStatus firstStatus = ProductKeyStatus.FromName("Vacant");
-            ProductKeyStatus secondStatus = ProductKeyStatus.FromName("Vacant");
+            ProductKeyStatus firstStatus = ProductKeyStatus.FromString("Vacant");
+            ProductKeyStatus secondStatus = ProductKeyStatus.FromString("Vacant");
 
             Assert.That(firstStatus.Equals(secondStatus), Is.True);
         }
@@ -145,8 +145,8 @@ namespace ProductKeyManager.UnitTests.Service.Models
         [Test]
         public void GivenObjectOfSameTypeWithSameName_WhenEqualsIsCalled_ThenReturnsTrue()
         {
-            ProductKeyStatus status = ProductKeyStatus.FromName("Used");
-            object boxedStatus = ProductKeyStatus.FromName("Used");
+            ProductKeyStatus status = ProductKeyStatus.FromString("Used");
+            object boxedStatus = ProductKeyStatus.FromString("Used");
 
             Assert.That(status.Equals(boxedStatus), Is.True);
         }
@@ -168,8 +168,8 @@ namespace ProductKeyManager.UnitTests.Service.Models
         [Test]
         public void GivenTwoStatusesOfSameName_WhenOperatorEqualsIsUsed_ThenReturnsTrue()
         {
-            ProductKeyStatus firstStatus = ProductKeyStatus.FromName("Invalid");
-            ProductKeyStatus secondStatus = ProductKeyStatus.FromName("Invalid");
+            ProductKeyStatus firstStatus = ProductKeyStatus.FromString("Invalid");
+            ProductKeyStatus secondStatus = ProductKeyStatus.FromString("Invalid");
 
             Assert.That(firstStatus == secondStatus, Is.True);
         }
@@ -208,8 +208,8 @@ namespace ProductKeyManager.UnitTests.Service.Models
         [Test]
         public void GivenTwoStatusesOfSameName_WhenOperatorNotEqualsIsUsed_ThenReturnsFalse()
         {
-            ProductKeyStatus firstStatus = ProductKeyStatus.FromName("RegionLocked");
-            ProductKeyStatus secondStatus = ProductKeyStatus.FromName("RegionLocked");
+            ProductKeyStatus firstStatus = ProductKeyStatus.FromString("RegionLocked");
+            ProductKeyStatus secondStatus = ProductKeyStatus.FromString("RegionLocked");
 
             Assert.That(firstStatus != secondStatus, Is.False);
         }
@@ -233,8 +233,8 @@ namespace ProductKeyManager.UnitTests.Service.Models
         [Test]
         public void GivenTwoInstancesOfSameName_WhenGetHashCodeIsCalled_ThenReturnsSameValue()
         {
-            ProductKeyStatus firstStatus = ProductKeyStatus.FromName("Vacant");
-            ProductKeyStatus secondStatus = ProductKeyStatus.FromName("Vacant");
+            ProductKeyStatus firstStatus = ProductKeyStatus.FromString("Vacant");
+            ProductKeyStatus secondStatus = ProductKeyStatus.FromString("Vacant");
 
             Assert.That(firstStatus.GetHashCode(), Is.EqualTo(secondStatus.GetHashCode()));
         }

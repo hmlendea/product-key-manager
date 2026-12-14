@@ -34,8 +34,7 @@ namespace ProductKeyManager.IntegrationTests
             if (authorisation is null)
             {
                 request.Headers.Remove("Authorization");
-            }
-            else
+            } else
             {
                 ProductKeyRequestFactory.SetHeader(request, "Authorization", authorisation);
             }

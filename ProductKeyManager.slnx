@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="ProductKeyManager/ProductKeyManager.csproj" />
+  <Project Path="ProductKeyManager.ArchitectureTests/ProductKeyManager.ArchitectureTests.csproj" />
   <Project Path="ProductKeyManager.IntegrationTests/ProductKeyManager.IntegrationTests.csproj" />
   <Project Path="ProductKeyManager.UnitTests/ProductKeyManager.UnitTests.csproj" />
 </Solution>

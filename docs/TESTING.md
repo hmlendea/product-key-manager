@@ -8,7 +8,8 @@ The project uses a multi-layered testing approach:
 
 1. **Unit Tests** - Test individual components in isolation with mocked dependencies
 2. **Integration Tests** - Test HTTP API endpoints, authentication, and persistence
-3. **End-to-End Tests** - Test complete workflows (covered by integration tests)
+3. **Architecture Tests** - Enforce layer dependencies and coding conventions statically
+4. **End-to-End Tests** - Test complete workflows (covered by integration tests)
 
 ## Test Organization
 
@@ -70,6 +71,12 @@ dotnet test ProductKeyManager.UnitTests/ProductKeyManager.UnitTests.csproj
 
 ```bash
 dotnet test ProductKeyManager.IntegrationTests/ProductKeyManager.IntegrationTests.csproj
+```
+
+### Architecture Tests Only
+
+```bash
+dotnet test ProductKeyManager.ArchitectureTests/ProductKeyManager.ArchitectureTests.csproj
 ```
 
 ### With Coverage

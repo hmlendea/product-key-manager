@@ -137,6 +137,7 @@ flowchart TD
 |-----------|----------|----------------|
 | `ProductKeyManager.UnitTests/` | ProductKeyManager.UnitTests/ | Unit tests for service and models |
 | `ProductKeyManager.IntegrationTests/` | ProductKeyManager.IntegrationTests/ | Integration tests for HTTP API |
+| `ProductKeyManager.ArchitectureTests/` | ProductKeyManager.ArchitectureTests/ | Architecture and fitness tests for dependencies and conventions |
 
 ## 📊 Data Architecture
 

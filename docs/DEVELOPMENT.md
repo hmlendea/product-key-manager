@@ -29,6 +29,7 @@ product-key-manager/
 │   └── ServiceCollectionExtensions.cs # DI registration
 ├── ProductKeyManager.UnitTests/       # Unit tests
 ├── ProductKeyManager.IntegrationTests/ # Integration tests
+├── ProductKeyManager.ArchitectureTests/ # Architecture tests
 ├── docs/                              # Documentation
 ├── ARCHITECTURE.md                    # Architecture documentation
 ├── PRIVACY.md                         # Privacy policy
@@ -109,6 +110,12 @@ dotnet test ProductKeyManager.UnitTests/ProductKeyManager.UnitTests.csproj
 
 ```bash
 dotnet test ProductKeyManager.IntegrationTests/ProductKeyManager.IntegrationTests.csproj
+```
+
+### Architecture Tests Only
+
+```bash
+dotnet test ProductKeyManager.ArchitectureTests/ProductKeyManager.ArchitectureTests.csproj
 ```
 
 ### Run Tests with Coverage
