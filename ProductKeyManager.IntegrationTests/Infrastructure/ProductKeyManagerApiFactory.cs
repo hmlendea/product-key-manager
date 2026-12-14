@@ -32,7 +32,7 @@ namespace ProductKeyManager.IntegrationTests.Infrastructure
                 BaseAddress = new Uri("https://localhost")
             };
             HttpClient client = CreateClient(options);
-            client.DefaultRequestHeaders.Add("X-Forwarded-For", "127.0.0.1");
+            client.DefaultRequestHeaders.Add("X-Forwarded-For", System.Net.IPAddress.Loopback.ToString());
 
             return client;
         }
@@ -57,6 +57,5 @@ namespace ProductKeyManager.IntegrationTests.Infrastructure
                 services.AddSingleton(new DataStoreSettings { ProductKeysStorePath = StorePath });
             });
         }
-
     }
 }

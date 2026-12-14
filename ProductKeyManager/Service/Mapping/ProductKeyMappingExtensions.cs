@@ -9,7 +9,7 @@ using ProductKeyManager.Service.Models;
 
 namespace ProductKeyManager.Service.Mapping
 {
-    static class ProductKeyMappingExtensions
+    internal static class ProductKeyMappingExtensions
     {
         private static string DateTimeFormat => "yyyy.MM.ddTHH:mm:ss.ffffzzz";
 
@@ -22,15 +22,9 @@ namespace ProductKeyManager.Service.Mapping
             Owner = dataObject.Owner,
             ConfirmationCode = dataObject.ConfirmationCode,
             Comment = dataObject.Comment,
-            Status = ProductKeyStatus.FromName(dataObject.Status),
-            AddedDateTime = DateTime.ParseExact(
-                dataObject.AddedDateTime,
-                DateTimeFormat,
-                CultureInfo.InvariantCulture),
-            UpdatedDateTime = DateTime.ParseExact(
-                dataObject.UpdatedDateTime,
-                DateTimeFormat,
-                CultureInfo.InvariantCulture)
+            Status = ProductKeyStatus.FromString(dataObject.Status),
+            AddedDateTime = ParseTimestamp(dataObject.AddedDateTime),
+            UpdatedDateTime = ParseTimestamp(dataObject.UpdatedDateTime)
         };
 
         internal static ProductKeyDataObject ToDataObject(this ProductKey domainModel) => new()
@@ -64,5 +58,11 @@ namespace ProductKeyManager.Service.Mapping
         internal static IEnumerable<ProductKeyObject> ToApiObjects(
             this IEnumerable<ProductKey> domainModels)
             => domainModels.Select(domainModel => domainModel.ToApiObject());
+
+        private static DateTime ParseTimestamp(string? value)
+            => DateTime.ParseExact(
+                value ?? string.Empty,
+                DateTimeFormat,
+                CultureInfo.InvariantCulture);
     }
 }

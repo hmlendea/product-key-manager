@@ -1,5 +1,3 @@
-using System.Linq;
-
 using NuciDAL.Repositories;
 
 using ProductKeyManager.DataAccess.DataObjects;
@@ -10,6 +8,6 @@ namespace ProductKeyManager.DataAccess
         : XmlRepository<ProductKeyDataObject>(fileName)
     {
         protected override void PerformFileSave()
-            => XmlFile.SaveEntities(GetAll().ToList());
+            => XmlFile.SaveEntities(GetAll());
     }
 }

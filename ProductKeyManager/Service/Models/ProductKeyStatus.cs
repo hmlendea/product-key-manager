@@ -21,8 +21,6 @@ namespace ProductKeyManager.Service.Models
 
         public string Name { get; }
 
-        private ProductKeyStatus(string name) => Name = name;
-
         public static ProductKeyStatus Unknown => values[nameof(Unknown)];
         public static ProductKeyStatus Used => values[nameof(Used)];
         public static ProductKeyStatus Vacant => values[nameof(Vacant)];
@@ -33,7 +31,7 @@ namespace ProductKeyManager.Service.Models
 
         public static Array GetValues() => values.Values.ToArray();
 
-        public static ProductKeyStatus FromName(string name)
+        public static ProductKeyStatus FromString(string? name)
         {
             if (string.IsNullOrWhiteSpace(name) || !values.ContainsKey(name))
             {
@@ -43,7 +41,7 @@ namespace ProductKeyManager.Service.Models
             return values[name];
         }
 
-        public bool Equals(ProductKeyStatus other)
+        public bool Equals(ProductKeyStatus? other)
         {
             if (other is null)
             {
@@ -58,7 +56,7 @@ namespace ProductKeyManager.Service.Models
             return string.Equals(Name, other.Name);
         }
 
-        public override bool Equals(object obj)
+        public override bool Equals(object? obj)
         {
             if (obj is null)
             {
@@ -82,7 +80,7 @@ namespace ProductKeyManager.Service.Models
 
         public override string ToString() => Name;
 
-        public static bool operator ==(ProductKeyStatus current, ProductKeyStatus other)
+        public static bool operator ==(ProductKeyStatus? current, ProductKeyStatus? other)
         {
             if (current is null)
             {
@@ -92,9 +90,19 @@ namespace ProductKeyManager.Service.Models
             return object.Equals(current, other);
         }
 
-        public static bool operator !=(ProductKeyStatus current, ProductKeyStatus other)
+        public static bool operator !=(ProductKeyStatus? current, ProductKeyStatus? other)
             => !(current == other);
 
-        public static implicit operator string(ProductKeyStatus status) => status.Name;
+        public static implicit operator string(ProductKeyStatus? status)
+        {
+            if (status is null)
+            {
+                return string.Empty;
+            }
+
+            return status.Name;
+        }
+
+        private ProductKeyStatus(string name) => Name = name;
     }
 }

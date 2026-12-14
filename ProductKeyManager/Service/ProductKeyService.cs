@@ -25,6 +25,8 @@ namespace ProductKeyManager.Service
         SecuritySettings securitySettings,
         ILogger logger) : IProductKeyService
     {
+        private static readonly TimeSpan RegexTimeout = TimeSpan.FromSeconds(1);
+
         public GetProductKeyResponse GetProductKey(GetProductKeyRequest request)
         {
             IEnumerable<LogInfo> logInfos =
@@ -101,14 +103,12 @@ namespace ProductKeyManager.Service
 
         private IEnumerable<ProductKey> FindProductKeys(GetProductKeyRequest request, int count)
         {
+            bool MatchesRequest(ProductKeyDataObject dataObject)
+                => Matches(dataObject, request);
+
             IEnumerable<ProductKeyDataObject> shuffledCandidates = productKeyRepository
                 .GetAll()
-                .Where(dataObject =>
-                    DoesPropertyMatchFilter(dataObject.StoreName, request.StoreName) &&
-                    DoesPropertyMatchFilter(dataObject.ProductName, request.ProductName) &&
-                    DoesPropertyMatchFilter(dataObject.Key, request.Key) &&
-                    DoesPropertyMatchFilter(dataObject.Owner, request.Owner) &&
-                    DoesPropertyMatchFilter(dataObject.Status, request.Status))
+                .Where(MatchesRequest)
                 .Distinct()
                 .ToList()
                 .Shuffle();
@@ -118,7 +118,25 @@ namespace ProductKeyManager.Service
                 .Take(Math.Min(count, shuffledCandidates.Count()));
         }
 
-        private static bool DoesPropertyMatchFilter(string value, string filterValue)
+        private static bool Matches(
+            ProductKeyDataObject dataObject,
+            GetProductKeyRequest request)
+            => MatchesAll(dataObject, request);
+
+        private static bool MatchesAll(
+            ProductKeyDataObject dataObject,
+            GetProductKeyRequest request)
+        {
+            bool isStoreMatched = DoesPropertyMatchFilter(dataObject.StoreName, request.StoreName);
+            bool isProductMatched = DoesPropertyMatchFilter(dataObject.ProductName, request.ProductName);
+            bool isKeyMatched = DoesPropertyMatchFilter(dataObject.Key, request.Key);
+            bool isOwnerMatched = DoesPropertyMatchFilter(dataObject.Owner, request.Owner);
+            bool isStatusMatched = DoesPropertyMatchFilter(dataObject.Status, request.Status);
+
+            return isStoreMatched && isProductMatched && isKeyMatched && isOwnerMatched && isStatusMatched;
+        }
+
+        private static bool DoesPropertyMatchFilter(string? value, string? filterValue)
         {
             if (string.IsNullOrWhiteSpace(filterValue))
             {
@@ -137,7 +155,7 @@ namespace ProductKeyManager.Service
                 pattern = $"^{pattern}$";
             }
 
-            return Regex.IsMatch(value, pattern);
+            return Regex.IsMatch(value, pattern, RegexOptions.None, RegexTimeout);
         }
 
         private void AddProductKey(ProductKey productKey)
@@ -175,18 +193,18 @@ namespace ProductKeyManager.Service
                 productKeyToUpdate.Status = productKey.Status;
             }
 
-            productKeyToUpdate.UpdatedDateTime = DateTime.Now;
+            productKeyToUpdate.UpdatedDateTime = GetCurrentTimestamp();
 
             productKeyRepository.Update(productKeyToUpdate.ToDataObject());
             productKeyRepository.SaveChanges();
         }
 
-        private static string GenerateKeyId(string key)
-            => new Guid(MD5.HashData(Encoding.Default.GetBytes(key))).ToString();
+        private static string GenerateKeyId(string? key)
+            => new Guid(MD5.HashData(Encoding.Default.GetBytes(key ?? string.Empty))).ToString();
 
         private static ProductKey CreateProductKeyFromRequest(AddProductKeyRequest request)
         {
-            DateTime addedDateTime = DateTime.Now;
+            DateTime addedDateTime = GetCurrentTimestamp();
 
             return new()
             {
@@ -196,11 +214,13 @@ namespace ProductKeyManager.Service
                 Key = request.Key,
                 Owner = request.Owner,
                 Comment = request.Comment,
-                Status = ProductKeyStatus.FromName(request.Status),
+                Status = ProductKeyStatus.FromString(request.Status),
                 AddedDateTime = addedDateTime,
                 UpdatedDateTime = addedDateTime
             };
         }
+
+        private static DateTime GetCurrentTimestamp() => DateTime.Now;
 
         private static ProductKey CreateProductKeyFromRequest(UpdateProductKeyRequest request) => new()
         {
@@ -210,7 +230,7 @@ namespace ProductKeyManager.Service
             Key = request.Key,
             Owner = request.Owner,
             Comment = request.Comment,
-            Status = ProductKeyStatus.FromName(request.Status)
+            Status = ProductKeyStatus.FromString(request.Status)
         };
     }
 }

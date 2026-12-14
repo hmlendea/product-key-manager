@@ -281,20 +281,16 @@ namespace ProductKeyManager.IntegrationTests
             if (filterName == "Store")
             {
                 request.StoreName = filterValue;
-            }
-            else if (filterName == "Product")
+            } else if (filterName == "Product")
             {
                 request.ProductName = filterValue;
-            }
-            else if (filterName == "Key")
+            } else if (filterName == "Key")
             {
                 request.Key = filterValue;
-            }
-            else if (filterName == "Owner")
+            } else if (filterName == "Owner")
             {
                 request.Owner = filterValue;
-            }
-            else
+            } else
             {
                 request.Status = filterValue;
             }

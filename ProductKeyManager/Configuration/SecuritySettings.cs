@@ -2,6 +2,8 @@ namespace ProductKeyManager.Configuration
 {
     public sealed class SecuritySettings
     {
-        public string SharedSecretKey { get; set; }
+        public static string SectionName => "securitySettings";
+
+        public string SharedSecretKey { get; set; } = string.Empty;
     }
 }
