@@ -35,7 +35,9 @@ namespace ProductKeyManager
             this IServiceCollection services) => services
             .AddSingleton<IFileRepository<ProductKeyDataObject>>(
                 serviceProvider => new ProductKeyXmlRepository(
-                    serviceProvider.GetRequiredService<DataStoreSettings>().ProductKeysStorePath))
+                    serviceProvider
+                        .GetRequiredService<DataStoreSettings>()
+                        .ProductKeysStorePath))
             .AddSingleton<IProductKeyService, ProductKeyService>()
             .AddSingleton<ILogger, NuciLogger>();
     }

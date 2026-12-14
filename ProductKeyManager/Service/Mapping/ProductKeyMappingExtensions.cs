@@ -13,7 +13,7 @@ namespace ProductKeyManager.Service.Mapping
     {
         private static string DateTimeFormat => "yyyy.MM.ddTHH:mm:ss.ffffzzz";
 
-        internal static ProductKey ToDomainModel(this ProductKeyDataObject dataObject) => new()
+        internal static ProductKey ToServiceModel(this ProductKeyDataObject dataObject) => new()
         {
             Id = dataObject.Id,
             StoreName = dataObject.StoreName,
@@ -37,8 +37,12 @@ namespace ProductKeyManager.Service.Mapping
             ConfirmationCode = domainModel.ConfirmationCode,
             Comment = domainModel.Comment,
             Status = domainModel.Status.Name,
-            AddedDateTime = domainModel.AddedDateTime.ToString(DateTimeFormat),
-            UpdatedDateTime = domainModel.UpdatedDateTime.ToString(DateTimeFormat)
+            AddedDateTime = domainModel.AddedDateTime.ToString(
+                DateTimeFormat,
+                CultureInfo.InvariantCulture),
+            UpdatedDateTime = domainModel.UpdatedDateTime.ToString(
+                DateTimeFormat,
+                CultureInfo.InvariantCulture)
         };
 
         internal static ProductKeyObject ToApiObject(this ProductKey domainModel) => new()
@@ -51,18 +55,24 @@ namespace ProductKeyManager.Service.Mapping
             Status = domainModel.Status.Name
         };
 
-        internal static IEnumerable<ProductKey> ToDomainModels(
+        internal static IEnumerable<ProductKey> ToServiceModels(
             this IEnumerable<ProductKeyDataObject> dataObjects)
-            => dataObjects.Select(dataObject => dataObject.ToDomainModel());
+            => dataObjects.Select(dataObject => dataObject.ToServiceModel());
 
         internal static IEnumerable<ProductKeyObject> ToApiObjects(
             this IEnumerable<ProductKey> domainModels)
             => domainModels.Select(domainModel => domainModel.ToApiObject());
 
         private static DateTime ParseTimestamp(string? value)
-            => DateTime.ParseExact(
-                value ?? string.Empty,
-                DateTimeFormat,
-                CultureInfo.InvariantCulture);
+        {
+            string? timestamp = value;
+
+            if (timestamp is null)
+            {
+                timestamp = string.Empty;
+            }
+
+            return DateTime.ParseExact(timestamp, DateTimeFormat, CultureInfo.InvariantCulture);
+        }
     }
 }

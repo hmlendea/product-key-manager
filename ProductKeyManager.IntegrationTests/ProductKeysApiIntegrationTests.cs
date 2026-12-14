@@ -30,10 +30,17 @@ namespace ProductKeyManager.IntegrationTests
         public async Task GivenAProductKeyRequest_WhenAddingAndRetrievingIt_ThenAllWireValuesRoundTrip(
             string? status)
         {
+            string statusSegment = "NULL";
+
+            if (status is not null)
+            {
+                statusSegment = status;
+            }
+
             AddProductKeyRequest addRequest = CreateAddRequest(
                 "Store with spaces",
                 "Product/Edition",
-                $"KEY-{status ?? "NULL"}-001",
+                $"KEY-{statusSegment}-001",
                 "Owner_001",
                 "Comment with punctuation: !?;",
                 status);

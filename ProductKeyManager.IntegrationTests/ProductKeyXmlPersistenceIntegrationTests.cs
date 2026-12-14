@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.IO;
 
 using Microsoft.Extensions.DependencyInjection;
@@ -28,8 +29,8 @@ namespace ProductKeyManager.IntegrationTests
                 ProductName = "Product",
                 Key = "KEY-001",
                 Status = "Vacant",
-                AddedDateTime = DateTime.UtcNow.ToString("O"),
-                UpdatedDateTime = DateTime.UtcNow.ToString("O")
+                AddedDateTime = DateTime.UtcNow.ToString("O", CultureInfo.InvariantCulture),
+                UpdatedDateTime = DateTime.UtcNow.ToString("O", CultureInfo.InvariantCulture)
             };
 
             repository.Add(productKey);

@@ -10,7 +10,6 @@ namespace ProductKeyManager.UnitTests.Api.Models
     [TestFixture]
     public sealed class GetProductKeyResponseTests
     {
-        // ── Constructor ───────────────────────────────────────────────────────────
 
         [Test]
         public void GivenSingleProductKeyObject_WhenConstructorIsCalled_ThenSetsProductKeysToCollectionWithThatObject()
@@ -45,8 +44,6 @@ namespace ProductKeyManager.UnitTests.Api.Models
 
             Assert.That(response.ProductKeys.Count(), Is.EqualTo(0));
         }
-
-        // ── Count ────────────────────────────────────────────────────────────────────
 
         [Test]
         public void GivenSingleProductKeyObject_WhenCountIsRead_ThenReturnsOne()
