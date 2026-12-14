@@ -1,5 +1,6 @@
 [![Latest Release](https://img.shields.io/github/v/release/hmlendea/product-key-manager)](https://github.com/hmlendea/product-key-manager/releases/latest)
 [![Build Status](https://github.com/hmlendea/product-key-manager/actions/workflows/dotnet.yml/badge.svg)](https://github.com/hmlendea/product-key-manager/actions/workflows/dotnet.yml)
+[![Security Scan](https://github.com/hmlendea/product-key-manager/actions/workflows/security.yml/badge.svg)](https://github.com/hmlendea/product-key-manager/actions/workflows/security.yml)
 [![License](https://img.shields.io/github/license/hmlendea/product-key-manager)](https://github.com/hmlendea/product-key-manager/blob/master/LICENSE)
 
 # Product Key Manager
@@ -185,6 +186,7 @@ The solution contains the following projects:
 |----------|---------|--------------|
 | [ .NET ](https://github.com/hmlendea/product-key-manager/blob/master/.github/workflows/dotnet.yml) | Continuous integration. | Restores dependencies, builds the solution, and runs the unit, integration, and architecture tests on pushes and pull requests targeting `master`. |
 | [ GitHub Release ](https://github.com/hmlendea/product-key-manager/blob/master/.github/workflows/github-release.yml) | Release publication. | On a published release, determines the .NET version from the project, builds the release artefacts through the shared release script, and uploads the packaged assets to the GitHub release. |
+| [ Security Scan ](https://github.com/hmlendea/product-key-manager/blob/master/.github/workflows/security.yml) | Security scanning. | On pushes and pull requests targeting `master` and on a weekly schedule, checks NuGet dependencies for known vulnerabilities and analyses the C# source with GitHub CodeQL, publishing results to GitHub Code Scanning. |
 
 ## 🏗️ Architecture
 
